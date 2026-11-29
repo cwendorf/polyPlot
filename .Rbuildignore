@@ -5,6 +5,6 @@ docs/
 vignettes/
 .github/
 ^citation[.]cff$
-_config.yml
+.nojekyll
 index.html
-.nojeykll
+_navbar.md
