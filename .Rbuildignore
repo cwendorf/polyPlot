@@ -5,3 +5,4 @@ docs/
 vignettes/
 .github/
 ^citation[.]cff$
+_config.yml
