@@ -6,3 +6,5 @@ vignettes/
 .github/
 ^citation[.]cff$
 _config.yml
+index.html
+.nojeykll
