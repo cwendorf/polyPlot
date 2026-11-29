@@ -5,6 +5,3 @@ docs/
 vignettes/
 .github/
 ^citation[.]cff$
-.nojekyll
-index.html
-_navbar.md
