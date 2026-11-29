@@ -4,28 +4,55 @@
   <meta charset="UTF-8">
   <title>polyPlot</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script type="module" src="https://jsdelivr.net"></script>
-  <style>
-    body { margin: 0; background: #fff; color: #1f2328; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
-    header { max-width: 1012px; margin: 32px auto 0; padding: 0 32px 16px; border-bottom: 1px solid #d0d7de; }
-    header a { color: #0969da; text-decoration: none; font-size: 24px; font-weight: 600; }
-    header a:hover { text-decoration: underline; }
-    main { max-width: 1012px; margin: 0 auto; padding: 24px 32px 64px; }
-  </style>
+  <base id="markdown-base">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
 </head>
 <body>
-  <header><a href="#/">polyPlot</a></header>
-  <main><zero-md id="md"></zero-md></main>
+  <zero-md id="md"></zero-md>
   <script>
-    const load = () => md.src = location.hash.slice(2) || 'README.md';
-    window.addEventListener('hashchange', load);
-    md.addEventListener('click', e => {
-      const a = e.composedPath().find(el => el.tagName === 'A');
-      if (a && a.origin === location.origin && a.pathname.endsWith('.md')) {
-        e.preventDefault();
-        location.hash = '#' + new URL(a.getAttribute('href'), location.origin + '/' + md.src).pathname;
+    const md = document.querySelector('#md');
+    const markdownBase = document.querySelector('#markdown-base');
+    const docsBase = new URL('.', location.href);
+
+    const getRoute = () => location.hash.startsWith('#/')
+      ? location.hash.slice(2)
+      : 'README.md';
+
+    const load = () => {
+      const [path] = getRoute().split('#', 1);
+      const source = new URL(path || 'README.md', docsBase);
+      markdownBase.href = source.href;
+      md.setAttribute('src', source.href);
+    };
+
+    md.addEventListener('click', event => {
+      const anchor = event.composedPath().find(element => element instanceof HTMLAnchorElement);
+      if (!anchor) return;
+
+      const target = new URL(anchor.getAttribute('href'), markdownBase.href);
+      if (target.origin !== docsBase.origin || !target.pathname.endsWith('.md')) return;
+      if (!target.pathname.startsWith(docsBase.pathname)) return;
+
+      event.preventDefault();
+      const path = target.pathname.slice(docsBase.pathname.length);
+      const route = `#/${path}${target.search}${target.hash}`;
+      if (target.pathname === new URL(markdownBase.href).pathname) {
+        location.hash = route;
+        const id = decodeURIComponent(target.hash.slice(1));
+        if (id) md.shadowRoot.getElementById(id)?.scrollIntoView();
+      } else {
+        location.hash = route;
       }
     });
+
+    md.addEventListener('zero-md-rendered', () => {
+      const fragment = getRoute().split('#')[1];
+      if (!fragment) return;
+      const id = decodeURIComponent(fragment);
+      md.shadowRoot.getElementById(id)?.scrollIntoView();
+    });
+
+    window.addEventListener('hashchange', load);
     load();
   </script>
 </body>
