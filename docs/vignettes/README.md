@@ -11,10 +11,10 @@ This section contains articles for `polyPlot`. They introduce the plot's statist
 
 ### Basic Examples
 
-- [polyPlot Overview](./polyPlotOverview.md): Introduction to the plot's statistical layers and distribution backgrounds.
-- [polyPlot Options](./polyPlotOptions.md): Configure backgrounds, labels, colors, titles, axis labels, and limits.
+- [polyPlot Overview](polyPlotOverview.md): Introduction to the plot's statistical layers and distribution backgrounds.
+- [polyPlot Options](polyPlotOptions.md): Configure backgrounds, labels, colors, titles, axis labels, and limits.
 
 ### Exploring Distributions
 
-- [polyPlot Shapes](./polyPlotShapes.md): Use polyPlot to explore positively skewed, negatively skewed, and bimodal sample data.
-- [polyPlot Distributions](./polyPlotDistributions.md): Explore theoretical distributions with different shapes and tail behavior.
+- [polyPlot Shapes](polyPlotShapes.md): Use polyPlot to explore positively skewed, negatively skewed, and bimodal sample data.
+- [polyPlot Distributions](polyPlotDistributions.md): Explore theoretical distributions with different shapes and tail behavior.
