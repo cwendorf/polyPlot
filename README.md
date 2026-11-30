@@ -33,8 +33,8 @@ source("https://raw.githubusercontent.com/cwendorf/polyPlot/main/source-polyPlot
 This package includes the following documentation:
 
 - [Introduction](./docs/README.md): Overview of polyPlot and its capabilities.
-- [Reference](./docs/man/README.md): Documentation for the package functions.
-- [Articles](./docs/vignettes/README.md): Examples using polyPlot to explore data.
+- [Reference](./docs/reference/README.md): Documentation for the package functions.
+- [Articles](./docs/articles/README.md): Examples using polyPlot to explore data.
 
 ### Citation
 

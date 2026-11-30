@@ -20,8 +20,8 @@ Further explanation of the math behind the PolyPlot is available in Seier and Bo
 
 ### Resources
 
-- [Reference](./man/README.md): Documentation for the package functions.
-- [Articles](./vignettes/README.md): Guided examples and applications of polyPlot.
+- [Reference](./reference/README.md): Documentation for the package functions.
+- [Articles](./articles/README.md): Guided examples and applications of polyPlot.
 
 ### References
 

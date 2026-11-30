@@ -10,5 +10,5 @@ This section is the reference for `polyPlot`. Each page documents one exported f
 
 ### Functions
 
-- [polyPlot](polyPlot.md): Visualize distributional statistics.
-- [polyStats](polyStats.md): Calculate the statistics shown by a polyPlot.
+- [polyPlot](./polyPlot.md): Visualize distributional statistics.
+- [polyStats](./polyStats.md): Calculate the statistics shown by a polyPlot.
