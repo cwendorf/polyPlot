@@ -25,7 +25,7 @@
   <nav id="navbar" aria-label="Main navigation">
     <div class="navbar-inner">
       <ul>
-        <li><a href="#/" data-route="home">Documentation</a></li>
+        <li><a href="#/" data-route="home">Introduction</a></li>
         <li><a href="#/reference/" data-route="reference">Reference</a></li>
         <li><a href="#/articles/" data-route="articles">Articles</a></li>
       </ul>
@@ -46,6 +46,11 @@
     const markdownBase = document.querySelector('#markdown-base');
     const docsBase = new URL('.', location.href);
     const navbar = document.querySelector('#navbar');
+    const folderSources = {
+      '': 'README.md',
+      'reference/': 'reference/README.md',
+      'articles/': 'articles/README.md'
+    };
 
     const getRoute = () => location.hash.startsWith('#/')
       ? location.hash.slice(2)
@@ -66,9 +71,10 @@
 
     const load = () => {
       const [path] = getRoute().split('#', 1);
-      const sourcePath = path && !path.endsWith('.md')
-        ? `${path.replace(/\/?$/, '/')}README.md`
-        : path || 'README.md';
+      const folderPath = path && !path.endsWith('/') && !path.endsWith('.md')
+        ? `${path}/`
+        : path;
+      const sourcePath = folderSources[folderPath] || path || 'README.md';
       const source = new URL(sourcePath, docsBase);
       markdownBase.href = source.href;
       md.setAttribute('src', source.href);
