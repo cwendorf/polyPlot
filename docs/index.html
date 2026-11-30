@@ -13,7 +13,10 @@
     #breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-sizing: border-box; max-width: 980px; margin: 0 auto; padding: 10px 45px; list-style: none; }
     #breadcrumb .separator { color: #8c959f; }
     #breadcrumb .crumb:not(.tab) a { padding: 6px 0; }
-    #breadcrumb .tab a, #breadcrumb .tab [aria-current="page"] { display: inline-block; padding: 6px 10px; color: #1f2328; text-decoration: none; }
+    #breadcrumb a { text-decoration: none; }
+    #breadcrumb .tab { border: 1px solid transparent; border-radius: 6px; }
+    #breadcrumb .tab a, #breadcrumb .tab [aria-current="page"] { display: inline-block; padding: 6px 10px; color: #1f2328; }
+    #breadcrumb .tab:not(.current):hover { border-color: #d0d7de; background: #eaeef2; }
     #breadcrumb .tab.current { border: 1px solid #d0d7de; border-radius: 6px; background: #fff; box-shadow: 0 1px 2px rgb(31 35 40 / 8%); }
     #breadcrumb a:hover { color: #0969da; }
     #breadcrumb .tab [aria-current="page"] { font-weight: 600; }
