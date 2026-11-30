@@ -35,6 +35,7 @@
     const markdownBase = document.querySelector('#markdown-base');
     const docsBase = new URL('.', location.href);
     const breadcrumb = document.querySelector('#breadcrumb ol');
+    const displayNames = { man: 'Reference', vignettes: 'Articles' };
 
     const getRoute = () => location.hash.startsWith('#/')
       ? location.hash.slice(2)
@@ -72,7 +73,7 @@
       segments.forEach((segment, index) => {
         directory = directory ? `${directory}/${segment}` : segment;
         const isCurrent = isReadme && index === segments.length - 1;
-        addCrumb(segment, isCurrent ? null : routeHref(`${directory}/README.md`));
+        addCrumb(displayNames[segment] || segment, isCurrent ? null : routeHref(`${directory}/README.md`));
       });
 
       if (!isReadme) addCrumb(decodeURIComponent(filename), null);
