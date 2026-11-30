@@ -7,10 +7,18 @@
   <base id="markdown-base">
   <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
   <style>
-    html, body { background: #fff; color: #1f2328; }
+    html, body { margin: 0; background: #fff; color: #1f2328; }
+    #breadcrumb { box-sizing: border-box; max-width: 980px; margin: 0 auto; padding: 24px 45px 0; }
+    #breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+    #breadcrumb li + li::before { margin-right: 8px; color: #8c959f; content: "/"; }
+    #breadcrumb a { color: #0969da; text-decoration: none; }
+    #breadcrumb a:hover { text-decoration: underline; }
+    #breadcrumb [aria-current="page"] { color: #1f2328; font-weight: 600; }
+    @media (max-width: 767px) { #breadcrumb { padding: 16px 15px 0; } }
   </style>
 </head>
 <body>
+  <nav id="breadcrumb" aria-label="Breadcrumb"><ol></ol></nav>
   <zero-md id="md">
     <template>
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-light.css">
@@ -25,16 +33,55 @@
     const md = document.querySelector('#md');
     const markdownBase = document.querySelector('#markdown-base');
     const docsBase = new URL('.', location.href);
+    const breadcrumb = document.querySelector('#breadcrumb ol');
 
     const getRoute = () => location.hash.startsWith('#/')
       ? location.hash.slice(2)
       : 'README.md';
+    const routeHref = path => `${docsBase.href}#/${path}`;
+
+    const renderBreadcrumb = () => {
+      const [path] = getRoute().split('#', 1);
+      const segments = (path || 'README.md').split('/').filter(Boolean);
+      const filename = segments.pop();
+      const isReadme = filename === 'README.md';
+      breadcrumb.replaceChildren();
+
+      const addCrumb = (label, href) => {
+        const item = document.createElement('li');
+        if (href) {
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          item.append(link);
+        } else {
+          const current = document.createElement('span');
+          current.setAttribute('aria-current', 'page');
+          current.textContent = label;
+          item.append(current);
+        }
+        breadcrumb.append(item);
+      };
+
+      addCrumb('polyPlot', 'https://github.com/cwendorf/polyPlot/');
+      addCrumb('docs', path === 'README.md' ? null : routeHref('README.md'));
+
+      let directory = '';
+      segments.forEach((segment, index) => {
+        directory = directory ? `${directory}/${segment}` : segment;
+        const isCurrent = isReadme && index === segments.length - 1;
+        addCrumb(segment, isCurrent ? null : routeHref(`${directory}/README.md`));
+      });
+
+      if (!isReadme) addCrumb(decodeURIComponent(filename), null);
+    };
 
     const load = () => {
       const [path] = getRoute().split('#', 1);
       const source = new URL(path || 'README.md', docsBase);
       markdownBase.href = source.href;
       md.setAttribute('src', source.href);
+      renderBreadcrumb();
     };
 
     md.addEventListener('click', event => {
