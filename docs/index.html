@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>polyPlot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base id="markdown-base">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
+  <style>
+    html { overflow-y: scroll; }
+    html, body { margin: 0; background: #fff; color: #1f2328; }
+    #navbar { border-bottom: 1px solid #d0d7de; background: #f6f8fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+    #navbar .navbar-inner { display: flex; flex-wrap: wrap; align-items: center; box-sizing: border-box; max-width: 1140px; min-height: 56px; margin: 0 auto; padding: 0 30px; }
+    #navbar .brand { margin-right: 28px; color: #212529; font-size: 1.25rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    #navbar ul { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2px; margin: 0; padding: 0; list-style: none; }
+    #navbar a { display: block; border: 1px solid transparent; border-radius: 6px; color: #0969da; padding: 6px 10px; text-decoration: none; }
+    #navbar a:hover, #navbar a:focus { border-color: #d0d7de; background: #eaeef2; }
+    #navbar a[aria-current="page"] { border-color: #d0d7de; background: #fff; box-shadow: 0 1px 2px rgb(31 35 40 / 8%); color: #1f2328; font-weight: 600; }
+    @media (max-width: 767px) {
+      #navbar .navbar-inner { align-items: flex-start; padding: 10px 15px; }
+      #navbar .brand { width: 100%; margin: 0 0 4px; }
+      #navbar ul { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a class="brand" href="https://github.com/cwendorf/polyPlot">polyPlot</a>
+      <ul>
+        <li><a href="#/README.md" data-route="home">Documentation</a></li>
+        <li><a href="#/reference/README.md" data-route="reference">Reference</a></li>
+        <li><a href="#/articles/README.md" data-route="articles">Articles</a></li>
+      </ul>
+    </div>
+  </nav>
+  <zero-md id="md">
+    <template>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-light.css">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css">
+      <style>
+        .markdown-body { box-sizing: border-box; min-width: 200px; max-width: 980px; margin: 0 auto; padding: 24px 45px 45px; }
+        @media (max-width: 767px) { .markdown-body { padding: 15px; } }
+      </style>
+    </template>
+  </zero-md>
+  <script>
+    const md = document.querySelector('#md');
+    const markdownBase = document.querySelector('#markdown-base');
+    const docsBase = new URL('.', location.href);
+    const navbar = document.querySelector('#navbar');
+
+    const getRoute = () => location.hash.startsWith('#/')
+      ? location.hash.slice(2)
+      : 'README.md';
+    const routeHref = path => `${docsBase.href}#/${path}`;
+
+    const renderNavbar = () => {
+      const [path] = getRoute().split('#', 1);
+      const section = path.startsWith('reference/') ? 'reference'
+        : path.startsWith('articles/') ? 'articles'
+        : 'home';
+      navbar.querySelectorAll('[data-route]').forEach(link => {
+        const isCurrent = link.dataset.route === section;
+        if (isCurrent) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    const load = () => {
+      const [path] = getRoute().split('#', 1);
+      const source = new URL(path || 'README.md', docsBase);
+      markdownBase.href = source.href;
+      md.setAttribute('src', source.href);
+      renderNavbar();
+    };
+
+    md.addEventListener('click', event => {
+      const anchor = event.composedPath().find(element => element instanceof HTMLAnchorElement);
+      if (!anchor) return;
+
+      const target = new URL(anchor.getAttribute('href'), markdownBase.href);
+      if (target.origin !== docsBase.origin || !target.pathname.endsWith('.md')) return;
+      if (!target.pathname.startsWith(docsBase.pathname)) return;
+
+      event.preventDefault();
+      const path = target.pathname.slice(docsBase.pathname.length);
+      const route = `#/${path}${target.search}${target.hash}`;
+      if (target.pathname === new URL(markdownBase.href).pathname) {
+        location.hash = route;
+        const id = decodeURIComponent(target.hash.slice(1));
+        if (id) md.shadowRoot.getElementById(id)?.scrollIntoView();
+      } else {
+        location.hash = route;
+      }
+    });
+
+    md.addEventListener('zero-md-rendered', () => {
+      const fragment = getRoute().split('#')[1];
+      if (!fragment) return;
+      const id = decodeURIComponent(fragment);
+      md.shadowRoot.getElementById(id)?.scrollIntoView();
+    });
+
+    window.addEventListener('hashchange', load);
+    load();
+  </script>
+</body>
+</html>
