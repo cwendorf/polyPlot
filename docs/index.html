@@ -10,11 +10,13 @@
     html { overflow-y: scroll; }
     html, body { margin: 0; background: #fff; color: #1f2328; }
     #breadcrumb { border-bottom: 1px solid #d0d7de; background: #f6f8fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
-    #breadcrumb ol { display: flex; flex-wrap: wrap; align-items: end; gap: 0 8px; box-sizing: border-box; max-width: 980px; margin: 0 auto; padding: 8px 45px 7px; list-style: none; }
-    #breadcrumb li + li::before { margin-right: 8px; color: #8c959f; content: "/"; }
-    #breadcrumb a { color: #0969da; text-decoration: none; }
-    #breadcrumb a:hover { text-decoration: underline; }
-    #breadcrumb [aria-current="page"] { display: inline-block; margin-bottom: -8px; padding: 5px 10px 7px; border: 1px solid #d0d7de; border-bottom-color: #fff; border-radius: 6px 6px 0 0; background: #fff; color: #1f2328; font-weight: 600; }
+    #breadcrumb ol { display: flex; flex-wrap: wrap; align-items: end; gap: 4px; box-sizing: border-box; max-width: 980px; margin: 0 auto; padding: 8px 45px 0; list-style: none; }
+    #breadcrumb li { margin-bottom: -1px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; }
+    #breadcrumb li:nth-child(2)::before { margin-right: 4px; color: #8c959f; content: "/"; }
+    #breadcrumb li:hover { background: #fff; border-color: #d0d7de; }
+    #breadcrumb a, #breadcrumb [aria-current="page"] { display: inline-block; padding: 6px 10px 8px; color: #1f2328; text-decoration: none; }
+    #breadcrumb a:hover { color: #0969da; }
+    #breadcrumb [aria-current="page"] { border-color: #d0d7de; border-bottom: 1px solid #fff; background: #fff; font-weight: 600; box-shadow: 0 -1px 2px rgb(31 35 40 / 8%); }
     @media (max-width: 767px) { #breadcrumb ol { padding: 8px 15px 7px; } }
   </style>
 </head>
@@ -35,7 +37,7 @@
     const markdownBase = document.querySelector('#markdown-base');
     const docsBase = new URL('.', location.href);
     const breadcrumb = document.querySelector('#breadcrumb ol');
-    const displayNames = { man: 'Reference', vignettes: 'Articles' };
+    const displayNames = { man: 'reference', vignettes: 'articles' };
 
     const getRoute = () => location.hash.startsWith('#/')
       ? location.hash.slice(2)
