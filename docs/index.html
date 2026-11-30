@@ -12,7 +12,6 @@
     #breadcrumb { border-bottom: 1px solid #d0d7de; background: #f6f8fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
     #breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; box-sizing: border-box; max-width: 980px; margin: 0 auto; padding: 10px 45px; list-style: none; }
     #breadcrumb .separator { color: #8c959f; }
-    #breadcrumb .crumb:not(.tab) a { padding: 6px 0; }
     #breadcrumb a { color: #0969da; text-decoration: none; }
     #breadcrumb .tab { border: 1px solid transparent; border-radius: 6px; }
     #breadcrumb .tab a, #breadcrumb .tab [aria-current="page"] { display: inline-block; padding: 6px 10px; }
@@ -64,7 +63,7 @@
         }
 
         const item = document.createElement('li');
-        item.className = `crumb${crumbCount >= 2 ? ' tab' : ''}${href ? '' : ' current'}`;
+        item.className = `crumb tab${href ? '' : ' current'}`;
         if (href) {
           const link = document.createElement('a');
           link.href = href;
