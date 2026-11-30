@@ -81,6 +81,16 @@
       renderNavbar();
     };
 
+    navbar.addEventListener('click', event => {
+      const anchor = event.target.closest('a[data-route]');
+      if (!anchor) return;
+
+      event.preventDefault();
+      const route = new URL(anchor.href).hash;
+      if (location.hash !== route) location.hash = route;
+      else load();
+    });
+
     md.addEventListener('click', event => {
       const anchor = event.composedPath().find(element => element instanceof HTMLAnchorElement);
       if (!anchor) return;
