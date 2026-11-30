@@ -14,7 +14,7 @@
 
 Distribution summaries can be difficult to compare when measures of center and spread are viewed separately. A polyplot combines multiple measures of locaation and spread into a single visualization. But just as importantly, `polyPlot` layers these summaries over a histogram or density curve so their relationships are visible together. `polyStats` returns the corresponding statistics in a structured matrix.
 
-![](./vignettes/figures/CoverImage.png)<!-- -->
+![](./articles/figures/CoverImage.png)<!-- -->
 
 Further explanation of the math behind the PolyPlot is available in Seier and Bonett (2011).
 
