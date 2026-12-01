@@ -27,7 +27,7 @@
     <div class="navbar-inner">
       <a class="brand" data-repository-link href="./"></a>
       <ul>
-        <li><a href="#/" data-route="home">Introduction</a></li>
+        <li><a href="#/" data-route="home" aria-current="page">Introduction</a></li>
         <li><a href="#/reference/" data-route="reference">Reference</a></li>
         <li><a href="#/articles/" data-route="articles">Articles</a></li>
       </ul>
@@ -78,12 +78,14 @@
     const routeHref = path => `${docsBase.href}#/${path}`;
 
     const renderNavbar = () => {
-      const [path] = getRoute().split('#', 1);
+      const [route] = getRoute().split('#', 1);
+      const path = decodeURIComponent(route).replace(/^\/+/, '');
       const section = path.startsWith('reference/') ? 'reference'
         : path.startsWith('articles/') ? 'articles'
         : 'home';
       navbar.querySelectorAll('[data-route]').forEach(link => {
-        link.toggleAttribute('aria-current', link.dataset.route === section);
+        if (link.dataset.route === section) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
       });
     };
 
