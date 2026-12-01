@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>polyPlot</title>
+  <title>Package documentation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base id="markdown-base">
   <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
@@ -25,7 +25,7 @@
 <body>
   <nav id="navbar" aria-label="Main navigation">
     <div class="navbar-inner">
-      <a class="brand" href="https://github.com/cwendorf/polyPlot">polyPlot</a>
+      <a class="brand" data-repository-link href="./"></a>
       <ul>
         <li><a href="#/" data-route="home">Introduction</a></li>
         <li><a href="#/reference/" data-route="reference">Reference</a></li>
@@ -50,11 +50,30 @@
     const markdownBase = document.querySelector('#markdown-base');
     const docsBase = new URL('.', location.href);
     const navbar = document.querySelector('#navbar');
+    const repositoryLink = navbar.querySelector('[data-repository-link]');
     const folderSources = {
       '': 'README.md',
       'reference/': 'reference/README.md',
       'articles/': 'articles/README.md'
     };
+
+    const repository = (() => {
+      const host = location.hostname;
+      const path = location.pathname.split('/').filter(Boolean);
+      if (!host.endsWith('.github.io') || !path[0]) return null;
+
+      const owner = host.slice(0, -'.github.io'.length);
+      const name = decodeURIComponent(path[0]);
+      return { name, url: `https://github.com/${owner}/${name}` };
+    })();
+
+    if (repository) {
+      repositoryLink.textContent = repository.name;
+      repositoryLink.href = repository.url;
+      document.title = repository.name;
+    } else {
+      repositoryLink.remove();
+    }
 
     const getRoute = () => location.hash.startsWith('#/')
       ? location.hash.slice(2)
