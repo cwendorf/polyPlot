@@ -70,8 +70,8 @@
       ? location.hash.slice(2)
       : '';
 
-    const renderNavbar = () => {
-      const path = decodeURIComponent(getRoute().split('#')[0]).replace(/^\/+/, '');
+    const renderNavbar = sourcePath => {
+      const path = decodeURIComponent(sourcePath).replace(/^\/+/, '');
       const section = path.startsWith('reference/') ? 'reference'
         : path.startsWith('articles/') ? 'articles'
         : 'home';
@@ -86,7 +86,7 @@
       const source = new URL(sourcePath, docsBase);
       markdownBase.href = source.href;
       md.setAttribute('src', source.href);
-      renderNavbar();
+      renderNavbar(sourcePath);
     };
 
     navbar.addEventListener('click', event => {
