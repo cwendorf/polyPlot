@@ -49,19 +49,25 @@
     const docsBase = new URL('.', location.href);
     const navbar = document.querySelector('#navbar');
     const repositoryLink = navbar.querySelector('[data-repository-link]');
-    const sources = {
+    const folderSources = {
       '': 'README.md',
       'reference/': 'reference/README.md',
       'articles/': 'articles/README.md'
     };
 
-    const pathParts = location.pathname.split('/').filter(Boolean);
-    const githubPages = location.hostname.endsWith('.github.io') && pathParts[0];
-    if (githubPages) {
-      const owner = location.hostname.slice(0, -'.github.io'.length);
-      const repository = decodeURIComponent(pathParts[0]);
+    const repository = (() => {
+      const host = location.hostname;
+      const path = location.pathname.split('/').filter(Boolean);
+      if (!host.endsWith('.github.io') || !path[0]) return null;
+
+      const owner = host.slice(0, -'.github.io'.length);
+      const name = decodeURIComponent(path[0]);
+      return { name, url: `https://github.com/${owner}/${name}` };
+    })();
+
+    if (repository) {
       repositoryLink.textContent = 'Source';
-      repositoryLink.href = `https://github.com/${owner}/${repository}`;
+      repositoryLink.href = repository.url;
     } else {
       repositoryLink.remove();
     }
@@ -69,9 +75,10 @@
     const getRoute = () => location.hash.startsWith('#/')
       ? location.hash.slice(2)
       : '';
+    const routeHref = path => `${docsBase.href}#/${path}`;
 
-    const renderNavbar = sourcePath => {
-      const path = decodeURIComponent(sourcePath).replace(/^\/+/, '');
+    const renderNavbar = () => {
+      const [path] = getRoute().split('#', 1);
       const section = path.startsWith('reference/') ? 'reference'
         : path.startsWith('articles/') ? 'articles'
         : 'home';
@@ -81,12 +88,15 @@
     };
 
     const load = () => {
-      const path = getRoute();
-      const sourcePath = sources[path] || sources[`${path}/`] || path || sources[''];
+      const [path] = getRoute().split('#', 1);
+      const folderPath = path && !path.endsWith('/') && !path.endsWith('.md')
+        ? `${path}/`
+        : path;
+      const sourcePath = folderSources[folderPath] || path || 'README.md';
       const source = new URL(sourcePath, docsBase);
       markdownBase.href = source.href;
       md.setAttribute('src', source.href);
-      renderNavbar(sourcePath);
+      renderNavbar();
     };
 
     navbar.addEventListener('click', event => {
@@ -94,7 +104,7 @@
       if (!anchor) return;
 
       event.preventDefault();
-      const route = anchor.hash;
+      const route = new URL(anchor.href).hash;
       if (location.hash !== route) location.hash = route;
       else load();
     });
@@ -110,10 +120,12 @@
       event.preventDefault();
       const path = target.pathname.slice(docsBase.pathname.length);
       const route = `#/${path}${target.search}${target.hash}`;
-      location.hash = route;
       if (target.pathname === new URL(markdownBase.href).pathname) {
+        location.hash = route;
         const id = decodeURIComponent(target.hash.slice(1));
         if (id) md.shadowRoot.getElementById(id)?.scrollIntoView();
+      } else {
+        location.hash = route;
       }
     });
 
