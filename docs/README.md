@@ -12,8 +12,6 @@
 
 ![A polyPlot plus a Histogram](./articles/figures/CoverImage.png)
 
-Further explanation of the math behind the PolyPlot is available in Seier and Bonett (2011).
-
 ### Installation
 
 This package is not currently available on CRAN. It can be installed directly from GitHub:
