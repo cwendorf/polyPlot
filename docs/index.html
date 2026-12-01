@@ -39,8 +39,6 @@
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/styles/github.min.css">
       <style>
         .markdown-body { box-sizing: border-box; min-width: 200px; max-width: 1140px; margin: 0 auto; padding: 24px 30px 45px; }
-        .markdown-body > h1:first-child { display: none; }
-        .markdown-body > h2:first-of-type { margin-top: 12px; }
         @media (max-width: 767px) { .markdown-body { padding: 15px; } }
       </style>
     </template>
@@ -51,53 +49,37 @@
     const docsBase = new URL('.', location.href);
     const navbar = document.querySelector('#navbar');
     const repositoryLink = navbar.querySelector('[data-repository-link]');
-    const folderSources = {
+    const sources = {
       '': 'README.md',
       'reference/': 'reference/README.md',
       'articles/': 'articles/README.md'
     };
 
-    const repository = (() => {
-      const host = location.hostname;
-      const path = location.pathname.split('/').filter(Boolean);
-      if (!host.endsWith('.github.io') || !path[0]) return null;
-
-      const owner = host.slice(0, -'.github.io'.length);
-      const name = decodeURIComponent(path[0]);
-      return { name, url: `https://github.com/${owner}/${name}` };
-    })();
-
-    if (repository) {
-      repositoryLink.textContent = repository.name;
-      repositoryLink.href = repository.url;
-      document.title = repository.name;
+    const pathParts = location.pathname.split('/').filter(Boolean);
+    const githubPages = location.hostname.endsWith('.github.io') && pathParts[0];
+    if (githubPages) {
+      const owner = location.hostname.slice(0, -'.github.io'.length);
+      const repository = decodeURIComponent(pathParts[0]);
+      repositoryLink.textContent = 'Source';
+      repositoryLink.href = `https://github.com/${owner}/${repository}`;
     } else {
       repositoryLink.remove();
     }
 
     const getRoute = () => location.hash.startsWith('#/')
       ? location.hash.slice(2)
-      : 'README.md';
-    const routeHref = path => `${docsBase.href}#/${path}`;
+      : '';
 
     const renderNavbar = () => {
-      const [path] = getRoute().split('#', 1);
-      const section = path.startsWith('reference/') ? 'reference'
-        : path.startsWith('articles/') ? 'articles'
-        : 'home';
+      const section = getRoute().split('/')[0] || 'home';
       navbar.querySelectorAll('[data-route]').forEach(link => {
-        const isCurrent = link.dataset.route === section;
-        if (isCurrent) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
+        link.toggleAttribute('aria-current', link.dataset.route === section);
       });
     };
 
     const load = () => {
-      const [path] = getRoute().split('#', 1);
-      const folderPath = path && !path.endsWith('/') && !path.endsWith('.md')
-        ? `${path}/`
-        : path;
-      const sourcePath = folderSources[folderPath] || path || 'README.md';
+      const path = getRoute();
+      const sourcePath = sources[path] || sources[`${path}/`] || path || sources[''];
       const source = new URL(sourcePath, docsBase);
       markdownBase.href = source.href;
       md.setAttribute('src', source.href);
@@ -109,7 +91,7 @@
       if (!anchor) return;
 
       event.preventDefault();
-      const route = new URL(anchor.href).hash;
+      const route = anchor.hash;
       if (location.hash !== route) location.hash = route;
       else load();
     });
@@ -125,12 +107,10 @@
       event.preventDefault();
       const path = target.pathname.slice(docsBase.pathname.length);
       const route = `#/${path}${target.search}${target.hash}`;
+      location.hash = route;
       if (target.pathname === new URL(markdownBase.href).pathname) {
-        location.hash = route;
         const id = decodeURIComponent(target.hash.slice(1));
         if (id) md.shadowRoot.getElementById(id)?.scrollIntoView();
-      } else {
-        location.hash = route;
       }
     });
 
