@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Package documentation</title>
+  <title>Wendorf | polyPlot</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base id="markdown-base">
   <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
@@ -71,7 +71,10 @@
       : '';
 
     const renderNavbar = () => {
-      const section = getRoute().split('/')[0] || 'home';
+      const path = decodeURIComponent(getRoute().split('#')[0]).replace(/^\/+/, '');
+      const section = path.startsWith('reference/') ? 'reference'
+        : path.startsWith('articles/') ? 'articles'
+        : 'home';
       navbar.querySelectorAll('[data-route]').forEach(link => {
         link.toggleAttribute('aria-current', link.dataset.route === section);
       });
