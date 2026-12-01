@@ -11,20 +11,22 @@
     html, body { margin: 0; background: #fff; color: #1f2328; }
     #navbar { border-bottom: 1px solid #d0d7de; background: #f6f8fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5; }
     #navbar .navbar-inner { display: flex; flex-wrap: wrap; align-items: center; box-sizing: border-box; gap: 4px; max-width: 1140px; min-height: 56px; margin: 0 auto; padding: 0 30px; }
-    #navbar .brand { display: block; border: 1px solid #d0d7de; border-radius: 6px; background: #eaeef2; color: #1f2328; font-size: 16px; font-weight: 600; padding: 6px 10px; text-decoration: none; white-space: nowrap; }
     #navbar ul { display: flex; flex-wrap: wrap; align-items: stretch; gap: 4px; margin: 0; padding: 0; list-style: none; }
     #navbar a { display: block; border: 1px solid transparent; border-radius: 6px; color: #0969da; padding: 6px 10px; text-decoration: none; }
     #navbar ul a:hover, #navbar ul a:focus { border-color: #d0d7de; background: #fbfcfd; }
     #navbar a[aria-current="page"] { border-color: #d0d7de; background: #fff; box-shadow: 0 1px 2px rgb(31 35 40 / 8%); color: #1f2328; font-weight: 600; }
+    #footer { border-top: 1px solid #d0d7de; color: #57606a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 14px; }
+    #footer p { box-sizing: border-box; max-width: 1140px; margin: 0 auto; padding: 20px 30px; }
+    #footer a { color: #0969da; }
     @media (max-width: 767px) {
       #navbar .navbar-inner { align-items: center; padding: 10px 15px; }
+      #footer p { padding: 20px 15px; }
     }
   </style>
 </head>
 <body>
   <nav id="navbar" aria-label="Main navigation">
     <div class="navbar-inner">
-      <a class="brand" data-repository-link href="./"></a>
       <ul>
         <li><a href="#/" data-route="home" aria-current="page">Introduction</a></li>
         <li><a href="#/reference/" data-route="reference">Reference</a></li>
@@ -42,34 +44,19 @@
       </style>
     </template>
   </zero-md>
+  <footer id="footer">
+    <p>Maintained by <a href="https://github.com/cwendorf">Craig Wendorf</a>.</p>
+  </footer>
   <script>
     const md = document.querySelector('#md');
     const markdownBase = document.querySelector('#markdown-base');
     const docsBase = new URL('.', location.href);
     const navbar = document.querySelector('#navbar');
-    const repositoryLink = navbar.querySelector('[data-repository-link]');
     const folderSources = {
       '': 'README.md',
       'reference/': 'reference/README.md',
       'articles/': 'articles/README.md'
     };
-
-    const repository = (() => {
-      const host = location.hostname;
-      const path = location.pathname.split('/').filter(Boolean);
-      if (!host.endsWith('.github.io') || !path[0]) return null;
-
-      const owner = host.slice(0, -'.github.io'.length);
-      const name = decodeURIComponent(path[0]);
-      return { name, url: `https://github.com/${owner}/${name}` };
-    })();
-
-    if (repository) {
-      repositoryLink.textContent = 'GitHub';
-      repositoryLink.href = repository.url;
-    } else {
-      repositoryLink.remove();
-    }
 
     const getRoute = () => location.hash.startsWith('#/')
       ? location.hash.slice(2)
