@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Wendorf | polyPlot</title>
+  <title>Package documentation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base id="markdown-base">
   <script type="module" src="https://cdn.jsdelivr.net/npm/zero-md@3?register"></script>
@@ -52,6 +52,10 @@
     const markdownBase = document.querySelector('#markdown-base');
     const docsBase = new URL('.', location.href);
     const navbar = document.querySelector('#navbar');
+    const pathParts = location.pathname.split('/').filter(Boolean);
+    if (location.hostname.endsWith('.github.io') && pathParts[0]) {
+      document.title = decodeURIComponent(pathParts[0]);
+    }
     const folderSources = {
       '': 'README.md',
       'reference/': 'reference/README.md',
