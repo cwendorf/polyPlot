@@ -45,7 +45,7 @@
     </template>
   </zero-md>
   <footer id="footer">
-    <p><a data-package-link href="./">Installation and source code</a><br>Maintained by <a data-maintainer-link href="./"></a>.</p>
+    <p><a data-package-link href="./"></a> can be installed from GitHub.<br>Maintained by <a data-maintainer-link href="./"></a>.</p>
   </footer>
   <script>
     const md = document.querySelector('#md');
@@ -61,12 +61,13 @@
       const repository = decodeURIComponent(pathParts[0]);
       const repositoryUrl = `https://github.com/${owner}/${repository}`;
       document.title = repository;
+      packageLink.textContent = repository;
       packageLink.href = repositoryUrl;
       maintainerLink.textContent = owner;
       maintainerLink.href = `https://github.com/${owner}`;
     } else {
       maintainerLink.textContent = 'the project maintainer';
-      packageLink.textContent = 'Installation and source code';
+      packageLink.textContent = 'This package';
       packageLink.removeAttribute('href');
       maintainerLink.removeAttribute('href');
     }
