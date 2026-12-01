@@ -45,16 +45,31 @@
     </template>
   </zero-md>
   <footer id="footer">
-    <p>Maintained by <a href="https://github.com/cwendorf">Craig Wendorf</a>.</p>
+    <p><a data-package-link href="./"></a> is maintained by <a data-maintainer-link href="./"></a>.</p>
   </footer>
   <script>
     const md = document.querySelector('#md');
     const markdownBase = document.querySelector('#markdown-base');
     const docsBase = new URL('.', location.href);
     const navbar = document.querySelector('#navbar');
+    const packageLink = document.querySelector('[data-package-link]');
+    const maintainerLink = document.querySelector('[data-maintainer-link]');
     const pathParts = location.pathname.split('/').filter(Boolean);
-    if (location.hostname.endsWith('.github.io') && pathParts[0]) {
-      document.title = decodeURIComponent(pathParts[0]);
+    const githubPages = location.hostname.endsWith('.github.io') && pathParts[0];
+    if (githubPages) {
+      const owner = location.hostname.slice(0, -'.github.io'.length);
+      const repository = decodeURIComponent(pathParts[0]);
+      const repositoryUrl = `https://github.com/${owner}/${repository}`;
+      document.title = repository;
+      packageLink.textContent = repository;
+      packageLink.href = repositoryUrl;
+      maintainerLink.textContent = owner;
+      maintainerLink.href = `https://github.com/${owner}`;
+    } else {
+      packageLink.textContent = 'This package';
+      maintainerLink.textContent = 'the project maintainer';
+      packageLink.removeAttribute('href');
+      maintainerLink.removeAttribute('href');
     }
     const folderSources = {
       '': 'README.md',
