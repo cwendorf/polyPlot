@@ -12,7 +12,7 @@ This section contains articles for `polyPlot`. They introduce the plot's statist
 ### Basic Examples
 
 - [Overview](./Overview.md): Introduction to the plot's statistical layers and distribution backgrounds.
-- [Plotting Options](./polyPlotOptions.md): Configure backgrounds, labels, colors, titles, axis labels, and limits.
+- [Plotting Options](./PlottingOptions.md): Configure backgrounds, labels, colors, titles, axis labels, and limits.
 
 ### Exploring Distributions
 
