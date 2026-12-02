@@ -20,7 +20,7 @@ Scores <- round(rnorm(100, 10, 2), 0)
 polyPlot(Scores)
 ```
 
-![Basic PolyPlot](./figures/Overview-Default-1.png)<!-- -->
+![Basic polyPlot](./figures/Overview-Default-1.png)<!-- -->
 
 Use `polyStats` to see the values represented in the plot. This is useful when `values = FALSE` suppresses the row and numeric labels.
 
