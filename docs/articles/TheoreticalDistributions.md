@@ -1,6 +1,6 @@
 # [`polyPlot`](https://github.com/cwendorf/polyPlot/)
 
-## polyPlot Distributions
+## Theoretical Distributions
 
 The examples below show how the polyplot represents symmetric and skewed
 distributions with different tail behavior, alongside the underlying
@@ -16,12 +16,7 @@ distributional shape.
 ------------------------------------------------------------------------
 
 This vignette uses polyPlots to examine five theoretical distributions: a
-uniform distribution from 0 to 1, the standard normal, a t distribution with
-5 degrees of freedom, an F distribution with 5 and 20 degrees of freedom, and
-a chi-square distribution with 5 degrees of freedom. To make the examples
-reproducible and avoid random-sampling variation, each data vector consists
-of evenly spaced quantiles from its distribution. The grid omits probabilities
-below 0.001 and above 0.999, so the extreme tails are not shown in full.
+uniform distribution from 0 to 1, the standard normal, a t distribution with 5 degrees of freedom, an F distribution with 5 and 20 degrees of freedom, and a chi-square distribution with 5 degrees of freedom. To make the examples reproducible and avoid random-sampling variation, each data vector consists of evenly spaced quantiles from its distribution. The grid omits probabilities below 0.001 and above 0.999, so the extreme tails are not shown in full.
 
 ``` r
 probabilities <- seq(0.001, 0.999, length.out = 999)
@@ -48,16 +43,12 @@ polyPlot(
 )
 ```
 
-![](./figures/Theoretical-Uniform-1.png)<!-- -->
+![Uniform Distribution](./figures/Theoretical-Uniform-1.png)<!-- -->
 
 ### Standard Normal Distribution
 
 The standard normal distribution is symmetric around zero. The normal
-quantiles are centered and scaled so this finite grid has a mean of zero and
-sample standard deviation of one, matching the standard normal's theoretical
-location and scale. The interval one standard deviation around the mean is
-therefore -1 to 1. The finite quantile grid still approximates the distribution
-and omits the most extreme tails.
+quantiles are centered and scaled so this finite grid has a mean of zero and sample standard deviation of one, matching the standard normal's theoretical location and scale. The interval one standard deviation around the mean is therefore -1 to 1. The finite quantile grid still approximates the distribution and omits the most extreme tails.
 
 ``` r
 polyPlot(
@@ -68,7 +59,7 @@ polyPlot(
 )
 ```
 
-![](./figures/Theoretical-Normal-1.png)<!-- -->
+![Standard Normal Distribution](./figures/Theoretical-Normal-1.png)<!-- -->
 
 ### t Distribution
 
@@ -86,15 +77,12 @@ polyPlot(
 )
 ```
 
-![](./figures/Theoretical-t-1.png)<!-- -->
+![t Distribution](./figures/Theoretical-t-1.png)<!-- -->
 
 ### F Distribution
 
 The F distribution with 5 and 20 degrees of freedom is restricted to
-nonnegative values and is right-skewed. Its mean is greater than its median,
-so the mean-based layers are displaced to the right of the quartile-based
-layer. The longer right tail is also reflected in the range layer and density
-background.
+nonnegative values and is right-skewed. Its mean is greater than its median, so the mean-based layers are displaced to the right of the quartile-based layer. The longer right tail is also reflected in the range layer and density background.
 
 ``` r
 polyPlot(
@@ -105,13 +93,12 @@ polyPlot(
 )
 ```
 
-![](./figures/Theoretical-F-1.png)<!-- -->
+![F Distribution](./figures/Theoretical-F-1.png)<!-- -->
 
 ### Chi-Square Distribution
 
 The chi-square distribution with 5 degrees of freedom is restricted to
-nonnegative values and is right-skewed. Like the F distribution, its mean is
-greater than its median; its skewness is especially pronounced near zero.
+nonnegative values and is right-skewed. Like the F distribution, its mean is greater than its median; its skewness is especially pronounced near zero.
 
 ``` r
 polyPlot(
@@ -122,4 +109,4 @@ polyPlot(
 )
 ```
 
-![](./figures/Theoretical-Chi-Square-1.png)<!-- -->
+![Chi-Square Distribution](./figures/Theoretical-Chi-Square-1.png)<!-- -->

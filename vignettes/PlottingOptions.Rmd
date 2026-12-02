@@ -1,10 +1,10 @@
 ---
-subtitle: "polyPlot Options"
+subtitle: "Plotting Options"
 output:
   github_document:
     preserve_yaml: FALSE
 vignette: >
-  %\VignetteIndexEntry{polyPlot Options}
+  %\VignetteIndexEntry{Plotting Options}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -22,7 +22,7 @@ if (!require(polyPlot)) {
 library(polyPlot)
 ```
 
-## polyPlot Options
+## Plotting Options
 
 `polyPlot` provides options for adding distribution context, changing labels and limits, and adjusting the appearance of the statistical layers.
 
@@ -43,7 +43,7 @@ Scores <- round(rnorm(100, 10, 2), 0)
 
 `values` controls whether the row names and numeric values for the statistical layers are printed on the plot. It defaults to `TRUE`. The `digits` argument sets the number of decimal places displayed in the numeric labels and defaults to `2`.
 
-```{r, Options-Labels}
+```{r, Options-Labels, fig.alt="Row and Value Labels"}
 polyPlot(Scores, values = FALSE)
 polyPlot(Scores, values = TRUE, digits = 1)
 ```
@@ -60,7 +60,7 @@ The `type` argument controls what is shown behind the statistical layers:
 - `"frequency"` adds a frequency histogram.
 - `"density"` adds a density curve.
 
-```{r, Options-Background}
+```{r, Options-Background, fig.alt="Background Representation"}
 polyPlot(Scores, type = "frequency")
 polyPlot(Scores, type = "density")
 ```
@@ -69,7 +69,7 @@ polyPlot(Scores, type = "density")
 
 `col` sets the color of the statistical points, lines, and value labels. `bg` sets the background color used for the histogram or density curve. Both default to `"black"` and `"gray60"`, respectively. The `cex` argument scales the statistical point symbols and defaults to `1.2`.
 
-```{r, Options-Colors}
+```{r, Options-Colors, fig.alt="Colors and Point Size"}
 polyPlot(Scores, type = "frequency", col = "blue", bg = "goldenrod", cex = 1.5)
 polyPlot(Scores, type = "density", col = "blue", bg = "goldenrod", cex = 1.5)
 ```
@@ -78,7 +78,7 @@ polyPlot(Scores, type = "density", col = "blue", bg = "goldenrod", cex = 1.5)
 
 Use `main`, `xlab`, and `ylab` to set the plot title and axis labels. By default, the title and vertical axis label depend on `type`; the horizontal axis label is based on the input expression. `xlim` and `ylim` accept numeric vectors of length two to set the axis limits.
 
-```{r, Options-Axes}
+```{r, Options-Axes, fig.alt="Titles and Axes"}
 polyPlot(
   Scores,
   type = "density",

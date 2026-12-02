@@ -1,10 +1,10 @@
 ---
-subtitle: "polyPlot Overview"
+subtitle: "Overview"
 output:
   github_document:
     preserve_yaml: FALSE
 vignette: >
-  %\VignetteIndexEntry{polyPlot Overview}
+  %\VignetteIndexEntry{Overview}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -22,7 +22,7 @@ if (!require(polyPlot)) {
 library(polyPlot)
 ```
 
-## polyPlot Overview
+## Overview
 
 A standard polyPlot presents several summaries of a distribution as separate rows. This overview shows how to create a basic plot and interpret those rows.
 
@@ -37,7 +37,7 @@ revised_toc(thisfile, base_level = 3, toc_depth = 1)
 
 First, simulate a set of 100 scores from a normal distribution, then create a polyPlot.
 
-```{r, Overview-Default}
+```{r, Overview-Default, fig.alt="Basic PolyPlot"}
 Scores <- round(rnorm(100, 10, 2), 0)
 polyPlot(Scores)
 ```

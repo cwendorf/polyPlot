@@ -1,6 +1,6 @@
 # [`polyPlot`](https://github.com/cwendorf/polyPlot/)
 
-## polyPlot Overview
+## Overview
 
 A standard polyPlot presents several summaries of a distribution as
 separate rows. This overview shows how to create a basic plot and
@@ -20,7 +20,7 @@ Scores <- round(rnorm(100, 10, 2), 0)
 polyPlot(Scores)
 ```
 
-![](./figures/Overview-Default-1.png)<!-- -->
+![Basic PolyPlot](./figures/Overview-Default-1.png)<!-- -->
 
 Use `polyStats` to see the values represented in the plot. This is useful when `values = FALSE` suppresses the row and numeric labels.
 

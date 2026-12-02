@@ -1,10 +1,10 @@
 ---
-subtitle: "polyPlot Distributions"
+subtitle: "Theoretical Distributions"
 output:
   github_document:
     preserve_yaml: FALSE
 vignette: >
-  %\VignetteIndexEntry{polyPlot Distributions}
+  %\VignetteIndexEntry{Theoretical Distributions}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -22,7 +22,7 @@ if (!require(polyPlot)) {
 library(polyPlot)
 ```
 
-## polyPlot Distributions
+## Theoretical Distributions
 
 The examples below show how the polyplot represents symmetric and skewed
 distributions with different tail behavior, alongside the underlying
@@ -62,7 +62,7 @@ The uniform distribution from 0 to 1 is symmetric and bounded. Unlike the
 normal distribution, it has no tails beyond its endpoints and places equal
 probability across the interval.
 
-```{r, Theoretical-Uniform}
+```{r, Theoretical-Uniform, fig.alt="Uniform Distribution"}
 polyPlot(
   UniformScores,
   type = "density",
@@ -80,7 +80,7 @@ location and scale. The interval one standard deviation around the mean is
 therefore -1 to 1. The finite quantile grid still approximates the distribution
 and omits the most extreme tails.
 
-```{r, Theoretical-Normal}
+```{r, Theoretical-Normal, fig.alt="Standard Normal Distribution"}
 polyPlot(
   NormalScores,
   type = "density",
@@ -96,7 +96,7 @@ but has heavier tails than the standard normal. Its mean is zero, while its
 standard deviation is larger than one. The quartile and mean-based layers
 show its central spread; the density background shows the broader tails.
 
-```{r, Theoretical-t}
+```{r, Theoretical-t, fig.alt="t Distribution"}
 polyPlot(
   TScores,
   type = "density",
@@ -113,7 +113,7 @@ so the mean-based layers are displaced to the right of the quartile-based
 layer. The longer right tail is also reflected in the range layer and density
 background.
 
-```{r, Theoretical-F}
+```{r, Theoretical-F, fig.alt="F Distribution"}
 polyPlot(
   FScores,
   type = "density",
@@ -128,7 +128,7 @@ The chi-square distribution with 5 degrees of freedom is restricted to
 nonnegative values and is right-skewed. Like the F distribution, its mean is
 greater than its median; its skewness is especially pronounced near zero.
 
-```{r, Theoretical-Chi-Square}
+```{r, Theoretical-Chi-Square, fig.alt="Chi-Square Distribution"}
 polyPlot(
   ChiSquareScores,
   type = "density",

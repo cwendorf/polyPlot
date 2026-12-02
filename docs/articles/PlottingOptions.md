@@ -1,6 +1,6 @@
 # [`polyPlot`](https://github.com/cwendorf/polyPlot/)
 
-## polyPlot Options
+## Plotting Options
 
 `polyPlot` provides options for adding distribution context, changing
 labels and limits, and adjusting the appearance of the statistical layers.
@@ -30,9 +30,9 @@ polyPlot(Scores, values = FALSE)
 polyPlot(Scores, values = TRUE, digits = 1)
 ```
 
-![](./figures/Options-Labels-1.png)<!-- -->
+![Row and Value Labels](./figures/Options-Labels-1.png)<!-- -->
 
-![](./figures/Options-Labels-2.png)<!-- -->
+![Row and Value Labels](./figures/Options-Labels-2.png)<!-- -->
 
 ### Background Representation
 
@@ -51,9 +51,9 @@ polyPlot(Scores, type = "frequency")
 polyPlot(Scores, type = "density")
 ```
 
-![](./figures/Options-Background-1.png)<!-- -->
+![Background Representation](./figures/Options-Background-1.png)<!-- -->
 
-![](./figures/Options-Background-2.png)<!-- -->
+![Background Representation](./figures/Options-Background-2.png)<!-- -->
 
 ### Colors and Point Size
 
@@ -67,9 +67,9 @@ polyPlot(Scores, type = "frequency", col = "blue", bg = "goldenrod", cex = 1.5)
 polyPlot(Scores, type = "density", col = "blue", bg = "goldenrod", cex = 1.5)
 ```
 
-![](./figures/Options-Colors-1.png)<!-- -->
+![Colors and Point Size](./figures/Options-Colors-1.png)<!-- -->
 
-![](./figures/Options-Colors-2.png)<!-- -->
+![Colors and Point Size](./figures/Options-Colors-2.png)<!-- -->
 
 ### Titles and Axes
 
@@ -90,4 +90,4 @@ polyPlot(
 )
 ```
 
-![](./figures/Options-Axes-1.png)<!-- -->
+![Titles and Axes](./figures/Options-Axes-1.png)<!-- -->
