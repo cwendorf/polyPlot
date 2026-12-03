@@ -37,7 +37,7 @@ revised_toc(thisfile, base_level = 3, toc_depth = 1)
 
 First, simulate a set of 100 scores from a normal distribution, then create a polyPlot.
 
-```{r, Overview-Default, fig.alt="Basic polyPlot"}
+```{r, Overview-Default}
 Scores <- round(rnorm(100, 10, 2), 0)
 polyPlot(Scores)
 ```
